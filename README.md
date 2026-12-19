@@ -1,0 +1,43 @@
+# Python Security Projects
+
+Small Python projects I am building while studying cybersecurity, to turn
+course concepts into working tools.
+
+## Password strength checker
+
+`password_checker.py` checks a password entered in the terminal and reports
+**every** problem it finds at once, instead of stopping at the first one.
+
+A password must:
+
+- be at least 12 characters long
+- contain at least one digit
+- contain an uppercase letter
+- contain a lowercase letter
+- contain a special character
+
+It keeps asking until the password passes all five checks.
+
+### Run it
+
+    python password_checker.py
+
+### Example
+
+    Enter your password: maherdsadwadasds@husd
+    Password has the following problems:
+    - Password must contain at least one digit
+    - Password must contain an uppercase letter
+
+    Enter your password: Maherdsadwadasds@husd2
+    Password is valid
+
+### What I practised
+
+Functions and return values, loops, lists, conditionals, user input with
+`input()`, character checks with `isdigit()` / `isupper()` / `islower()`,
+and Python's built-in `string.punctuation`.
+
+## Coming next
+
+- A localhost / lab-only port scanner built with Python sockets

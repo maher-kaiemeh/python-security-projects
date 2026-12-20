@@ -18,6 +18,11 @@ A password must:
 
 It keeps asking until the password passes all five checks.
 
+It also rejects passwords found in `common_passwords.txt`, a list of
+commonly used passwords loaded from a file — so even a long password like
+`qwerty123456` is refused. If the list file is missing, the checker warns
+and keeps running without that check instead of crashing.
+
 ### Run it
 
     python password_checker.py

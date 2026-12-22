@@ -48,6 +48,15 @@ Resolves hostnames to IP addresses with DNS and checks whether TCP
 ports are open on localhost using `connect_ex` with a 1-second timeout.
 Only ever run against systems I own or a lab.
 
+### Port scanner (`port_scanner.py`)
+Scans a user-chosen TCP port range on localhost with `connect_ex`
+and a 0.5s timeout, reporting only open ports with service names.
+Validates input (non-numbers, reversed ranges, ports outside
+1–65535) instead of crashing. Verified by running a local
+`http.server` on port 8000 and confirming the scanner finds it,
+then stopping the server and confirming it reports none open.
+Only ever run against systems I own or a lab.
+
 ## Coming next
 
-- A localhost port scanner that checks a whole range of ports
+- Logging scan results to a file, and APIs/JSON basics

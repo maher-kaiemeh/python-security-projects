@@ -43,6 +43,11 @@ Functions and return values, loops, lists, conditionals, user input with
 `input()`, character checks with `isdigit()` / `isupper()` / `islower()`,
 and Python's built-in `string.punctuation`.
 
+### Socket basics (`socket_basics.py`)
+Resolves hostnames to IP addresses with DNS and checks whether TCP
+ports are open on localhost using `connect_ex` with a 1-second timeout.
+Only ever run against systems I own or a lab.
+
 ## Coming next
 
-- A localhost / lab-only port scanner built with Python sockets
+- A localhost port scanner that checks a whole range of ports

@@ -1,5 +1,6 @@
 import socket
 import time
+from datetime import datetime
 
 PORT_NAMES = {22: "SSH", 80: "HTTP", 443: "HTTPS", 3389: "RDP", 8000: "HTTP-alt"}
 
@@ -35,3 +36,13 @@ for port in range(start_port, end_port +1):
 
 print(f"Scanned {end_port - start_port + 1} ports in {time.time() - begin:.2f}s")
 print("Open:", open_ports if open_ports else "None")
+
+with open("scan_results.txt", "a") as log:
+    log.write(f"\nScan {datetime.now():%Y-%m-%d %H:%M:%S} "
+              f"host={host} ports={start_port}-{end_port}\n")
+    for port in open_ports:
+        log.write(f"{port} open - {PORT_NAMES.get(port, 'unknown')}\n")
+    log.write(f"Open: {open_ports if open_ports else 'none'} "
+              f"({time.time() - begin:.2f}s)\n")
+
+print("Results saved to scan_results.txt")

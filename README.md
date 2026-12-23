@@ -57,6 +57,10 @@ Validates input (non-numbers, reversed ranges, ports outside
 then stopping the server and confirming it reports none open.
 Only ever run against systems I own or a lab.
 
+Each scan is appended to `scan_results.txt` with a timestamp, the
+range scanned, any open ports found, and how long it took — so
+results survive after the terminal closes.
+
 ## Coming next
 
-- Logging scan results to a file, and APIs/JSON basics
+- APIs/JSON basics
